@@ -27,7 +27,7 @@ export default defineConfig({
     video: 'retain-on-failure',
     screenshot: 'only-on-failure',
     actionTimeout: 15_000,
-    navigationTimeout: 30_000,
+    navigationTimeout: 25_000,
     ignoreHTTPSErrors: true,
     viewport: { width: 1440, height: 900 },
     locale: 'en-IN',
