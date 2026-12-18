@@ -52,7 +52,7 @@ export default defineConfig({
       use: {
         ...devices['Desktop Edge'],
         channel: 'msedge',
-        headless: false,
+        headless: true,
         // storageState: { cookies: [], origins: [] },
       },
     },
@@ -63,7 +63,7 @@ export default defineConfig({
       dependencies: ['setup:ui'],
       use: {
         ...devices['Desktop Chrome'],
-        headless: false,
+        headless: true,
         storageState: path.resolve(__dirname, 'auth/storage/customer.storageState.json'),
       },
     },
