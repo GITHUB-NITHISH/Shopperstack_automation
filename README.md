@@ -62,12 +62,14 @@ src/
     clients/       Auth, Product, Cart, Order, Customer APIs
     models/        DTOs (request + response)
     schemas/       Zod runtime validation
+testdata/api/      Swagger-shaped JSON request examples (one file per API area)
   fixtures/        base / ui / api fixtures
   utils/           Logger, DataGenerator, JsonUtil
 auth/
   setup/           customer.auth.setup.ts + api.token.setup.ts
   storage/         .gitignored session/token storage
-data/testdata/     ui + api JSON payloads
+testdata/ui/       UI JSON data
+testdata/api/      API request payloads
 tests/
   ui/              auth, product, cart, checkout, account, smoke
   api/             auth, product, cart, order, customer, chained
@@ -180,3 +182,4 @@ Configure secrets in GitHub → **Settings → Secrets and variables → Actions
 ## 📝 Notes
 - Endpoint paths in [Endpoints.ts](src/core/constants/Endpoints.ts) are the assumed contract — confirm actual paths via browser DevTools → Network on ShoppersStack.
 - API specs use permissive status arrays (`[200, 400, 401, 404]`) since exact contract is unverified — tighten once real responses are captured.
+- Request examples in `testdata/api/` follow the checked-in Swagger 2.0 contract at `docs/swagger-shoppersstack.json`; example account credentials are placeholders.

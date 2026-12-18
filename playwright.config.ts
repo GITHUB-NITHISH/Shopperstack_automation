@@ -3,7 +3,8 @@ import * as path from 'path';
 import * as dotenv from 'dotenv';
 
 const env = process.env.TEST_ENV || 'qa';
-dotenv.config({ path: path.resolve(__dirname, `config/env/.env.${env}`) });
+dotenv.config({ path: path.resolve(__dirname, `../envFiles/env/.env.${env}`) });
+// console.log(result.parsed);
 
 export default defineConfig({
   testDir: './tests',
@@ -31,7 +32,7 @@ export default defineConfig({
     viewport: { width: 1440, height: 900 },
     locale: 'en-IN',
     timezoneId: 'Asia/Kolkata',
-    headless : false
+    headless: false,
   },
   projects: [
     {
@@ -62,7 +63,7 @@ export default defineConfig({
       dependencies: ['setup:ui'],
       use: {
         ...devices['Desktop Chrome'],
-        headless : false,
+        headless: false,
         storageState: path.resolve(__dirname, 'auth/storage/customer.storageState.json'),
       },
     },

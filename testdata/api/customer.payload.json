@@ -1,0 +1,34 @@
+{
+  "profileUpdate": {
+    "firstName": "Test",
+    "lastName": "Shopper",
+    "phone": 9876543210,
+    "city": "Chennai",
+    "state": "Tamil Nadu",
+    "country": "India",
+    "zoneId": "ALPHA"
+  },
+  "addAddress": {
+    "name": "Test Shopper",
+    "phone": "9876543210",
+    "pincode": "600001",
+    "buildingInfo": "Flat 1",
+    "streetInfo": "Example Street",
+    "landmark": "Central Park",
+    "city": "Chennai",
+    "state": "Tamil Nadu",
+    "country": "India",
+    "type": "HOME"
+  },
+  "invalidAddress": {
+    "name": "Test Shopper",
+    "phone": "9876543210",
+    "pincode": "00",
+    "buildingInfo": "Flat 1",
+    "streetInfo": "Example Street",
+    "city": "Chennai",
+    "state": "Tamil Nadu",
+    "country": "India",
+    "type": "HOME"
+  }
+}

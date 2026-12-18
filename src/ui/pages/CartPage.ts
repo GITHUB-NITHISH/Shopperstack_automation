@@ -10,7 +10,9 @@ import { CartLocators } from '@locators/cart.locators';
  * the [Buy Now] / [Continue Shopping] actions.
  */
 export class CartPage extends BasePage {
-  constructor(page: Page) { super(page); }
+  constructor(page: Page) {
+    super(page);
+  }
 
   async open(): Promise<void> {
     await test.step('Open Cart', async () => {
@@ -38,10 +40,18 @@ export class CartPage extends BasePage {
 
   // ---- Price-details panel ---------------------------------------------------
 
-  async getActualPriceText(): Promise<string>    { return this.getText(resolveWithFallback(this.page, CartLocators.actualPriceHeading)); }
-  async getDiscountPriceText(): Promise<string>  { return this.getText(resolveWithFallback(this.page, CartLocators.discountPriceHeading)); }
-  async getDeliveryChargesText(): Promise<string>{ return this.getText(resolveWithFallback(this.page, CartLocators.deliveryChargesHeading)); }
-  async getTotalPriceText(): Promise<string>     { return this.getText(resolveWithFallback(this.page, CartLocators.totalPriceHeading)); }
+  async getActualPriceText(): Promise<string> {
+    return this.getText(resolveWithFallback(this.page, CartLocators.actualPriceHeading));
+  }
+  async getDiscountPriceText(): Promise<string> {
+    return this.getText(resolveWithFallback(this.page, CartLocators.discountPriceHeading));
+  }
+  async getDeliveryChargesText(): Promise<string> {
+    return this.getText(resolveWithFallback(this.page, CartLocators.deliveryChargesHeading));
+  }
+  async getTotalPriceText(): Promise<string> {
+    return this.getText(resolveWithFallback(this.page, CartLocators.totalPriceHeading));
+  }
 
   /** Parses the trailing '₹<amount>' from a heading like 'Total Price ₹1234'. */
   static parseAmount(text: string): number {
@@ -61,9 +71,18 @@ export class CartPage extends BasePage {
     });
   }
 
+  async applyCoupon(code: string): Promise<void> {
+    await resolveWithFallback(this.page, CartLocators.couponInput).fill(code);
+    await this.click(resolveWithFallback(this.page, CartLocators.applyCouponBtn), 'Apply coupon');
+  }
+
   // Legacy alias so existing tests keep compiling.
-  async proceedToCheckout(): Promise<void> { await this.clickBuyNow(); }
-  async getSubtotal(): Promise<string> { return this.getTotalPriceText(); }
+  async proceedToCheckout(): Promise<void> {
+    await this.clickBuyNow();
+  }
+  async getSubtotal(): Promise<string> {
+    return this.getTotalPriceText();
+  }
 
   async isEmpty(): Promise<boolean> {
     return await this.isVisible(resolveWithFallback(this.page, CartLocators.emptyCartMsg));

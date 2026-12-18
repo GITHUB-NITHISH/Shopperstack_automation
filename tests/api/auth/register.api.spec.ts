@@ -1,6 +1,5 @@
 import { apiTest as test, expect } from '@fixtures/api.fixture';
 import { DataGenerator } from '@utils/DataGenerator';
-import loginPayloads from '@data/testdata/api/payloads/login.payload.json';
 import { ApiMessages } from '@core/constants/ApiMessages';
 import {
   validateStatus,
@@ -25,18 +24,18 @@ test.describe('@api @auth Register API', () => {
     validateSchema(body, ShopperRegistrationSuccessSchema);
     expect.soft(body.data).toMatchObject({
       firstName: payload.firstName,
-      lastName:  payload.lastName,
-      email:     payload.email,
-      city:      payload.city,
-      state:     payload.state,
-      country:   payload.country,
+      lastName: payload.lastName,
+      email: payload.email,
+      city: payload.city,
+      state: payload.state,
+      country: payload.country,
     });
     console.log(`✅ Registered SHOPPER: ${payload.email} / ${payload.password}`);
   });
 
-  test('TC02 @regression Register with duplicate email returns 409 CONFLICT', async ({ authApi }) => {
+  test('TC02 @regression Register with duplicate email returns 409 CONFLICT', async ({ authApi, env }) => {
     const payload = DataGenerator.buildRegistrationData('SHOPPER', {
-      email: loginPayloads.shopper.validShopper.email,
+      email: env.CUSTOMER_EMAIL,
     });
     const res = await authApi.registerShopper(payload);
     validateStatus(res, 409);
@@ -52,7 +51,7 @@ test.describe('@api @auth Register API', () => {
 
     const body = await res.json();
     expect.soft(body.data).toHaveProperty('city');
-    validateError(body, 400, ApiMessages.BAD_REQUEST, {'city': ApiMessages.Errors.MUST_NOT_BE_NULL});
+    validateError(body, 400, ApiMessages.BAD_REQUEST, { city: ApiMessages.Errors.MUST_NOT_BE_NULL });
   });
 
   test('TC04 @regression Register with invalid phone rejected', async ({ authApi }) => {
@@ -61,10 +60,14 @@ test.describe('@api @auth Register API', () => {
     });
     const res = await authApi.registerShopper(payload);
     validateStatus(res, 400);
-    validateError(await res.json(), 400, ApiMessages.BAD_REQUEST, {'phone': ApiMessages.Errors.INVALID_PHONE});
+    validateError(await res.json(), 400, ApiMessages.BAD_REQUEST, {
+      phone: ApiMessages.Errors.INVALID_PHONE,
+    });
   });
 
-  test('TC05 @regression Register with invalid gender enum returns 400 with empty body', async ({ authApi }) => {
+  test('TC05 @regression Register with invalid gender enum returns 400 with empty body', async ({
+    authApi,
+  }) => {
     const payload = DataGenerator.buildRegistrationData('SHOPPER', { gender: 'Male' }); // must be MALE
     const res = await authApi.registerShopper(payload);
     validateStatus(res, 400);
@@ -83,11 +86,11 @@ test.describe('@api @auth Register API', () => {
     expect.soft(body.data?.status).toBe('ACTIVE');
     expect.soft(body.data).toMatchObject({
       firstName: payload.firstName,
-      lastName:  payload.lastName,
-      email:     payload.email,
-      city:      payload.city,
-      state:     payload.state,
-      country:   payload.country,
+      lastName: payload.lastName,
+      email: payload.email,
+      city: payload.city,
+      state: payload.state,
+      country: payload.country,
     });
     console.log(`✅ Registered ADMIN: ${payload.email} / ${payload.password}`);
   });

@@ -19,8 +19,8 @@ export class ProductApi extends BaseApiClient {
     return this.get(Endpoints.product.search, { params: { query }, expectStatus: 200 });
   }
 
-  filter(f: { category?: string; minPrice?: number; maxPrice?: number; brand?: string; rating?: number }) {
-    return this.get(Endpoints.product.filter, { params: f as any, expectStatus: 200 });
+  filter(params: { category?: string; keyword?: string; zoneId: string }) {
+    return this.get(Endpoints.product.search, { params, expectStatus: 200 });
   }
 
   featured() {

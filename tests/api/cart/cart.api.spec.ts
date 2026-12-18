@@ -1,5 +1,5 @@
 import { apiTest as test, expect } from '@fixtures/api.fixture';
-import cartPayload from '@data/testdata/api/payloads/cart.payload.json';
+import cartPayload from '@data/testdata/api/cart.payload.json';
 
 test.describe('@api @cart Cart API', () => {
   test('TC01 @smoke GET cart returns 200/401', async ({ cartApi }) => {

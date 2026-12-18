@@ -29,7 +29,7 @@ export class DashboardApi extends BaseApiClient {
 
   /** GET /shopping/shoppers/likes?shopperId={id} */
   async getLikes(shopperId: number | string): Promise<APIResponse> {
-    return this.raw('get', Endpoints.dashboard.likes, { params: { shopperId } });
+    return this.raw('get', Endpoints.dashboard.likes(shopperId));
   }
 
   /** GET /shopping/shoppers/{id}/carts */

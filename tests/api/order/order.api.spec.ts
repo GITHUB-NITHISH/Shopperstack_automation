@@ -1,5 +1,5 @@
 import { apiTest as test, expect } from '@fixtures/api.fixture';
-import orderPayload from '@data/testdata/api/payloads/order.payload.json';
+import orderPayload from '@data/testdata/api/order.payload.json';
 
 test.describe('@api @order Order API', () => {
   test('TC01 @smoke GET order history', async ({ orderApi }) => {
@@ -17,8 +17,8 @@ test.describe('@api @order Order API', () => {
     expect([200, 201, 400, 401, 404, 422]).toContain(raw.status());
   });
 
-  test('TC04 @regression Place order with empty items rejected', async ({ orderApi }) => {
-    const raw = await orderApi.raw('post', '/api/order/place', { data: { ...orderPayload.cardOrder, items: [] } });
+  test('TC04 @regression Place order without an address is rejected', async ({ orderApi }) => {
+    const raw = await orderApi.raw('post', '/api/order/place', { data: orderPayload.missingAddress });
     expect([400, 401, 404, 422]).toContain(raw.status());
   });
 

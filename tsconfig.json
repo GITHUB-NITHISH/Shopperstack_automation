@@ -22,6 +22,7 @@
       "@api/*": ["src/api/*"],
       "@fixtures/*": ["src/fixtures/*"],
       "@utils/*": ["src/utils/*"],
+      "@data/testdata/*": ["testdata/*"],
       "@data/*": ["data/*"]
     },
     "types": ["node", "@playwright/test"]

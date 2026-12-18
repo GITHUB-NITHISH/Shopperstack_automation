@@ -8,11 +8,16 @@ import { Endpoints } from '@core/constants/Endpoints';
 const TOKEN_FILE = path.resolve(__dirname, '../../../auth/storage/api.token.json');
 
 /** Persist a JWT to disk so downstream specs (via `apiToken` fixture) can reuse it. */
-function persistToken(token: string, email?: string): void {
+function persistToken(token: string, email?: string, shopperId?: string | number): void {
   try {
     fs.mkdirSync(path.dirname(TOKEN_FILE), { recursive: true });
-    fs.writeFileSync(TOKEN_FILE, JSON.stringify({ token, email, savedAt: new Date().toISOString() }, null, 2));
-  } catch { /* ignore — persistence is best-effort */ }
+    fs.writeFileSync(
+      TOKEN_FILE,
+      JSON.stringify({ token, email, shopperId, savedAt: new Date().toISOString() }, null, 2),
+    );
+  } catch {
+    /* ignore — persistence is best-effort */
+  }
 }
 
 export class AuthApi extends BaseApiClient {
@@ -29,11 +34,14 @@ export class AuthApi extends BaseApiClient {
       try {
         const body = await res.json();
         const jwt = body?.data?.jwtToken;
+        const shopperId = body?.data?.userId;
         if (typeof jwt === 'string' && jwt.length > 20) {
           this.setToken(jwt);
-          persistToken(jwt, body?.data?.email);
+          persistToken(jwt, body?.data?.email, shopperId);
         }
-      } catch { /* ignore parse issues — caller may re-read via clone patterns */ }
+      } catch {
+        /* ignore parse issues — caller may re-read via clone patterns */
+      }
     }
     return res;
   }
@@ -54,7 +62,10 @@ export class AuthApi extends BaseApiClient {
   }
 
   /** POST /shopping/users/forgot-password */
-  async forgotPassword(email: string, role: 'SHOPPER' | 'MERCHANT' | 'ADMIN' = 'SHOPPER'): Promise<APIResponse> {
+  async forgotPassword(
+    email: string,
+    role: 'SHOPPER' | 'MERCHANT' | 'ADMIN' = 'SHOPPER',
+  ): Promise<APIResponse> {
     return this.raw('post', Endpoints.auth.forgotPassword, { headers: { email, role } });
   }
 
@@ -68,4 +79,3 @@ export class AuthApi extends BaseApiClient {
     return this.token;
   }
 }
-

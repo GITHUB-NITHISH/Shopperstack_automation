@@ -1,7 +1,7 @@
 /**
  * Tiny template renderer for JSON payload files.
  * Replaces `{{key}}` tokens in any string leaf with values from `vars`.
- * Keeps payloads declarative in /data/testdata/api/payloads/*.json
+ * Keeps payloads declarative in testdata/api/*.payload.json
  * while allowing dynamic values (faker, timestamps, tokens) at runtime.
  */
 export function renderPayload<T = any>(template: unknown, vars: Record<string, string | number>): T {

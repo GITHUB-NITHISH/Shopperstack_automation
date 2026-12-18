@@ -1,11 +1,33 @@
 {
-  "shopper" : {
-  "validShopper":  { "email": "thiru04102031@gmail.com", "password": "Thiru2001@", "role": "SHOPPER" },
-  "invalidPassword": { "email": "thiru04102031@gmail.com", "password": "WrongPass@1", "role": "SHOPPER" },
-  "unknownEmail":  { "email": "no.such.user@mailinator.com", "password": "Any@1234", "role": "SHOPPER" },
-  "invalidEmailFormat": { "email": "not-an-email", "password": "Any@1234", "role": "SHOPPER" }
+  "shopper": {
+    "validShopper": {
+      "role": "SHOPPER"
+    },
+    "invalidPassword": {
+      "password": "WrongPass@123",
+      "role": "SHOPPER"
+    },
+    "invalidEmail": {
+      "email": "invalid.user@example.com",
+      "role": "SHOPPER"
+    },
+    "invalidEmailFormat": {
+      "email": "not-an-email",
+      "role": "SHOPPER"
+    }
   },
-  "merchant" : {
-
+  "merchant": {
+    "validMerchant": {
+      "email": "merchant@example.com",
+      "password": "ChangeMe@123",
+      "role": "MERCHANT"
+    }
+  },
+  "admin": {
+    "validAdmin": {
+      "email": "admin@example.com",
+      "password": "ChangeMe@123",
+      "role": "ADMIN"
+    }
   }
 }

@@ -1,8 +1,40 @@
-export type UserRole = 'SHOPPER' | 'MERCHANT' | 'ADMIN';
-export interface LoginRequest { email: string; password: string; role: UserRole; }
-export interface RegisterRequest {
-  firstName: string; lastName: string; email: string; password: string;
-  confirmPassword: string; phoneNumber: string; gender?: string; dateOfBirth?: string;
+export type UserRole = 'ADMIN' | 'SHOPPER' | 'MERCHANT' | 'SUPER_ADMIN';
+export interface LoginRequest {
+  email: string;
+  password: string;
+  role: UserRole;
 }
-export interface ForgotPasswordRequest { email: string; }
-export interface ResetPasswordRequest { email: string; otp: string; newPassword: string; }
+export interface ShopperRegistrationRequest {
+  firstName: string;
+  lastName: string;
+  email: string;
+  password: string;
+  gender: 'MALE' | 'FEMALE' | 'OTHER';
+  phone: number;
+  city: string;
+  state: string;
+  country: string;
+  zoneId: string;
+}
+
+export interface UserRegistrationRequest {
+  firstName: string;
+  lastName: string;
+  email: string;
+  password: string;
+  gender: string;
+  phone: string;
+  dob: string;
+  role: Exclude<UserRole, 'SHOPPER'>;
+  city: string;
+  state: string;
+  country: string;
+  zoneId: string;
+}
+
+export interface ForgotPasswordRequest {
+  email: string;
+}
+export interface ResetPasswordRequest {
+  password: string;
+}

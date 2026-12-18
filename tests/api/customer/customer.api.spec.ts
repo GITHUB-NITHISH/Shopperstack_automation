@@ -1,4 +1,5 @@
 import { apiTest as test, expect } from '@fixtures/api.fixture';
+import customerPayload from '@data/testdata/api/customer.payload.json';
 
 test.describe('@api @customer Customer API', () => {
   test('TC01 @smoke GET profile', async ({ customerApi }) => {
@@ -8,7 +9,7 @@ test.describe('@api @customer Customer API', () => {
 
   test('TC02 @regression PUT update profile', async ({ customerApi }) => {
     const raw = await customerApi.raw('put', '/api/customer/profile', {
-      data: { firstName: 'Thiru', lastName: 'Kumar', phoneNumber: '9876543210' },
+      data: customerPayload.profileUpdate,
     });
     expect([200, 400, 401, 404, 422]).toContain(raw.status());
   });
@@ -27,7 +28,7 @@ test.describe('@api @customer Customer API', () => {
 
   test('TC05 @regression POST add address with invalid pincode', async ({ customerApi }) => {
     const raw = await customerApi.raw('post', '/api/customer/address', {
-      data: { fullName: 'Thiru', phoneNumber: '9876543210', pincode: '00', addressLine1: 'x', city: 'y', state: 'TN', country: 'IN', addressType: 'HOME' },
+      data: customerPayload.invalidAddress,
     });
     expect([200, 201, 400, 401, 404, 422]).toContain(raw.status());
   });

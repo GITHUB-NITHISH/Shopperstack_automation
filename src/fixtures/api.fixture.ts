@@ -10,13 +10,15 @@ import { baseTest as base } from './base.fixture';
 
 const TOKEN_FILE = path.resolve(__dirname, '../../auth/storage/api.token.json');
 
-function loadAuth(): { token?: string; userId?: number } {
+function loadAuth(): { token?: string; userId?: number; shopperId } {
   try {
     if (fs.existsSync(TOKEN_FILE)) {
       const j = JSON.parse(fs.readFileSync(TOKEN_FILE, 'utf-8'));
-      return { token: j.token, userId: j.userId ?? undefined };
+      return { token: j.token, userId: j.userId, shopperId: j.shopperId ?? undefined };
     }
-  } catch { /* ignore */ }
+  } catch {
+    /* ignore */
+  }
   return {};
 }
 
@@ -32,12 +34,12 @@ export type ApiFixtures = {
 };
 
 export const apiTest = base.extend<ApiFixtures>({
-  apiToken:  async ({}, use) => {
+  apiToken: async ({}, use) => {
     const { token } = loadAuth();
     if (!token) {
       throw new Error(
         'API token missing from auth/storage/api.token.json. ' +
-        'Ensure the setup:api project ran (dependencies: ["setup:api"] in playwright.config.ts).',
+          'Ensure the setup:api project ran (dependencies: ["setup:api"] in playwright.config.ts).',
       );
     }
     await use(token);
@@ -51,12 +53,17 @@ export const apiTest = base.extend<ApiFixtures>({
     }
     await use(userId);
   },
-  authApi:      async ({ request, env }, use) => await use(new AuthApi(request, env.API_BASE_URL)),
-  productApi:   async ({ request, env, apiToken }, use) => await use(new ProductApi(request, env.API_BASE_URL, apiToken)),
-  cartApi:      async ({ request, env, apiToken }, use) => await use(new CartApi(request, env.API_BASE_URL, apiToken)),
-  orderApi:     async ({ request, env, apiToken }, use) => await use(new OrderApi(request, env.API_BASE_URL, apiToken)),
-  customerApi:  async ({ request, env, apiToken }, use) => await use(new CustomerApi(request, env.API_BASE_URL, apiToken)),
-  dashboardApi: async ({ request, env, apiToken }, use) => await use(new DashboardApi(request, env.API_BASE_URL, apiToken)),
+  authApi: async ({ request, env }, use) => await use(new AuthApi(request, env.API_BASE_URL)),
+  productApi: async ({ request, env, apiToken }, use) =>
+    await use(new ProductApi(request, env.API_BASE_URL, apiToken)),
+  cartApi: async ({ request, env, apiToken }, use) =>
+    await use(new CartApi(request, env.API_BASE_URL, apiToken)),
+  orderApi: async ({ request, env, apiToken }, use) =>
+    await use(new OrderApi(request, env.API_BASE_URL, apiToken)),
+  customerApi: async ({ request, env, apiToken }, use) =>
+    await use(new CustomerApi(request, env.API_BASE_URL, apiToken)),
+  dashboardApi: async ({ request, env, apiToken }, use) =>
+    await use(new DashboardApi(request, env.API_BASE_URL, apiToken)),
 });
 
 export { expect } from '@playwright/test';

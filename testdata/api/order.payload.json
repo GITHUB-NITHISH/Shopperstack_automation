@@ -1,12 +1,35 @@
 {
   "cardOrder": {
-    "addressId": 4501,
-    "paymentMethod": "CARD",
-    "items": [{ "productId": 5001, "quantity": 1, "size": "M", "color": "Blue" }]
+    "address": {
+      "name": "Test Shopper",
+      "phone": "9876543210",
+      "pincode": "600001",
+      "buildingInfo": "Flat 1",
+      "streetInfo": "Example Street",
+      "landmark": "Central Park",
+      "city": "Chennai",
+      "state": "Tamil Nadu",
+      "country": "India",
+      "type": "HOME"
+    },
+    "paymentMode": "CREDIT_CARD"
   },
   "codOrder": {
-    "addressId": 4501,
-    "paymentMethod": "COD",
-    "items": [{ "productId": 5001, "quantity": 2 }]
+    "address": {
+      "name": "Test Shopper",
+      "phone": "9876543210",
+      "pincode": "600001",
+      "buildingInfo": "Flat 1",
+      "streetInfo": "Example Street",
+      "landmark": "Central Park",
+      "city": "Chennai",
+      "state": "Tamil Nadu",
+      "country": "India",
+      "type": "HOME"
+    },
+    "paymentMode": "COD"
+  },
+  "missingAddress": {
+    "paymentMode": "COD"
   }
 }

@@ -1,0 +1,47 @@
+{
+  "shopper": {
+    "firstName": "Test",
+    "lastName": "Shopper",
+    "email": "shopper@example.com",
+    "password": "ChangeMe@123",
+    "gender": "OTHER",
+    "phone": 9876543210,
+    "city": "Chennai",
+    "state": "Tamil Nadu",
+    "country": "India",
+    "zoneId": "ALPHA"
+  },
+  "admin": {
+    "firstName": "Test",
+    "lastName": "Admin",
+    "email": "admin@example.com",
+    "password": "ChangeMe@123",
+    "gender": "OTHER",
+    "phone": "9876543210",
+    "dob": "1990-01-01",
+    "role": "ADMIN",
+    "city": "Chennai",
+    "state": "Tamil Nadu",
+    "country": "India",
+    "zoneId": "ALPHA"
+  },
+  "merchant": {
+    "firstName": "Test",
+    "lastName": "Merchant",
+    "email": "merchant@example.com",
+    "password": "ChangeMe@123",
+    "gender": "OTHER",
+    "phone": "9876543210",
+    "dob": "1990-01-01",
+    "role": "MERCHANT",
+    "city": "Chennai",
+    "state": "Tamil Nadu",
+    "country": "India",
+    "zoneId": "ALPHA",
+    "company": {
+      "name": "Example Trading",
+      "email": "merchant@example.com",
+      "phone": "9876543210"
+    }
+  }
+}

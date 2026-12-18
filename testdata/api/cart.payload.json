@@ -1,5 +1,18 @@
 {
-  "sampleProduct": { "productId": 5001, "quantity": 1, "size": "M", "color": "Blue" },
-  "bulkQuantity": { "productId": 5001, "quantity": 5, "size": "L", "color": "Red" },
-  "outOfStock":   { "productId": 9999, "quantity": 1 }
+  "sampleProduct": {
+    "productId": 5001,
+    "quantity": 1
+  },
+  "bulkQuantity": {
+    "productId": 5001,
+    "quantity": 5
+  },
+  "outOfStock": {
+    "productId": 9999,
+    "quantity": 1
+  },
+  "updatedItem": {
+    "productId": 5001,
+    "quantity": 3
+  }
 }

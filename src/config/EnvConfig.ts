@@ -3,7 +3,7 @@ import * as path from 'path';
 import * as dotenv from 'dotenv';
 
 const env = process.env.TEST_ENV || 'qa';
-dotenv.config({ path: path.resolve(__dirname, `../../config/env/.env.${env}`) });
+dotenv.config({ path: path.resolve(__dirname, `../../envFiles/env/.env.${env}`) });
 
 const EnvSchema = z.object({
   BASE_URL: z.string().url(),

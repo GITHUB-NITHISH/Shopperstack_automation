@@ -19,7 +19,9 @@ export const DASHBOARD_CATEGORIES: readonly Category[] = ['Men', 'Women', 'Kids'
  * greeting heading and the "Account settings" menu.
  */
 export class DashboardPage extends BasePage {
-  constructor(page: Page) { super(page); }
+  constructor(page: Page) {
+    super(page);
+  }
 
   async open(): Promise<void> {
     await test.step('Open Home', async () => {
@@ -36,7 +38,10 @@ export class DashboardPage extends BasePage {
 
   async openCategory(category: Category): Promise<void> {
     await test.step(`Open category ${category}`, async () => {
-      await this.click(resolveWithFallback(this.page, DashboardLocators.categoryLink, { category }), category);
+      await this.click(
+        resolveWithFallback(this.page, DashboardLocators.categoryLink, { category }),
+        category,
+      );
     });
   }
 
@@ -48,6 +53,10 @@ export class DashboardPage extends BasePage {
       await this.fill(input, term, 'search');
       await input.press('Enter');
     });
+  }
+
+  async searchProduct(term: string): Promise<void> {
+    await this.search(term);
   }
 
   async openCart(): Promise<void> {
@@ -67,7 +76,10 @@ export class DashboardPage extends BasePage {
 
   async openAccountMenu(): Promise<void> {
     await test.step('Open Account settings menu', async () => {
-      await this.click(resolveWithFallback(this.page, DashboardLocators.accountSettingsBtn), 'Account settings');
+      await this.click(
+        resolveWithFallback(this.page, DashboardLocators.accountSettingsBtn),
+        'Account settings',
+      );
     });
   }
 
@@ -84,7 +96,10 @@ export class DashboardPage extends BasePage {
 
   async addFirstFeaturedToCart(): Promise<void> {
     await test.step('Add first featured product to cart', async () => {
-      await this.click(resolveWithFallback(this.page, DashboardLocators.addToCartButton).first(), 'add to cart');
+      await this.click(
+        resolveWithFallback(this.page, DashboardLocators.addToCartButton).first(),
+        'add to cart',
+      );
     });
   }
 
@@ -99,18 +114,12 @@ export class DashboardPage extends BasePage {
 
   /** Signed-in shopper is detected by presence of the "Account settings" avatar. */
   async isLoggedIn(): Promise<boolean> {
-    return await this.isVisible(
-      resolveWithFallback(this.page, DashboardLocators.accountSettingsBtn),
-      10_000,
-    );
+    return await this.isVisible(resolveWithFallback(this.page, DashboardLocators.accountSettingsBtn), 10_000);
   }
 
   /** Assert the given top-nav category is visible. */
   async expectCategoryVisible(category: Category): Promise<void> {
-    await expect(
-      this.categoryLocator(category),
-      `Category "${category}" visible`,
-    ).toBeVisible();
+    await expect(this.categoryLocator(category), `Category "${category}" visible`).toBeVisible();
   }
 
   /** Locator for the top-nav category link — exposed for multi-check specs that need soft assertions. */
