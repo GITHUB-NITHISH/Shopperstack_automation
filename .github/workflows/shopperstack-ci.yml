@@ -16,9 +16,11 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        test-suite:
-          - test:api:login
-          - test:ui:login
+        include:
+          - test-suite: test:api:login
+            artifact-name: test-api-login
+          - test-suite: test:ui:login
+            artifact-name: test-ui-login
 
     env:
       BASE_URL: ${{ vars.BASE_URL }}
@@ -35,7 +37,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v6
         with:
-          node-version: '22'
+          node-version: '20'
           cache: 'npm'
 
       - name: Install Dependencies
@@ -85,8 +87,9 @@ jobs:
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v5
         with:
-          name: report-${{ matrix.test-suite }}
+          name: report-${{ matrix.artifact-name }}
           path: |
             playwright-report/
             test-results/
           retention-days: 7
+          if-no-files-found: warn
