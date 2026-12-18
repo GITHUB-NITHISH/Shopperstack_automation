@@ -36,9 +36,14 @@ test.describe(`${Tags.ui} ${Tags.auth} Login – ShoppersStack`, () => {
     });
   }
 
-  test(`TC06 ${Tags.regression} Password field is masked by default and can be toggled`, async ({ loginPage }) => {
+  test(`TC06 ${Tags.regression} Password field is masked by default and can be toggled`, async ({
+    loginPage,
+  }) => {
     await loginPage.fillPassword('Thiru2001@');
-    await expect(loginPage.passwordField(), 'password type before toggle').toHaveAttribute('type', 'password');
+    await expect(loginPage.passwordField(), 'password type before toggle').toHaveAttribute(
+      'type',
+      'password',
+    );
     await loginPage.togglePasswordVisibility();
     await expect(loginPage.passwordField(), 'password type after toggle').toHaveAttribute('type', 'text');
   });
@@ -50,7 +55,9 @@ test.describe(`${Tags.ui} ${Tags.auth} Login – ShoppersStack`, () => {
     }
   });
 
-  test(`TC08 ${Tags.regression} "Create Account" navigates to the correct signup URL for all roles`, async ({ loginPage }) => {
+  test(`TC08 ${Tags.regression} "Create Account" navigates to the correct signup URL for all roles`, async ({
+    loginPage,
+  }) => {
     for (const { role, urlPattern } of loginData.signupUrlByRole) {
       await test.step(`Verify Create Account URL for ${role}`, async () => {
         await loginPage.open();
