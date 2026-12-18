@@ -89,7 +89,7 @@ jobs:
         with:
           name: report-${{ matrix.artifact-name }}
           path: |
-            reports/
+            report/
             test-results/
           retention-days: 7
           if-no-files-found: warn
