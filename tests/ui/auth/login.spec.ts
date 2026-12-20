@@ -10,11 +10,11 @@ test.describe(`${Tags.ui} ${Tags.auth} Login – ShoppersStack`, () => {
     await loginPage.open();
   });
 
-  for (const u of loginData.validByRole) {
-    const role = u.role as UserRole;
+  for (const p of loginData.validByRole) {
+    const role = p.role as UserRole;
     test(`TC01 ${Tags.smoke} [${role}] Valid login navigates to role home`, async ({ loginPage }) => {
-      await loginPage.login(u.email, u.password, role);
-      await loginPage.expectUrl(new RegExp(u.successUrl), `${role} should land on its home URL`);
+      await loginPage.login(p.email, p.password, role);
+      await loginPage.expectUrl(new RegExp(p.successUrl), `${role} should land on its home URL`);
       expect(await loginPage.isLoggedIn(), `Expected user to be logged in as '${role}'`).toBe(true);
     });
   }
